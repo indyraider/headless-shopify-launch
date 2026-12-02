@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Design tokens. Change these first; every component reads them. */
+:root {
+  --background: #fff;
+  --foreground: #111;
+  --muted: #525252;
+  --line: #e5e5e5;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-body);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}

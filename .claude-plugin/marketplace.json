@@ -1,0 +1,13 @@
+{
+  "name": "headless-shopify-launch",
+  "owner": {
+    "name": "Matt Jones"
+  },
+  "plugins": [
+    {
+      "name": "headless-shopify-launch",
+      "source": "./",
+      "description": "Take a Shopify store headless and launch it: interview, accounts and keys, starter Next.js code, opt-in add-ons (content system, sign-in, search, email), look and feel, catalogue, preview site, launch SEO checklist, switch day and the first two weeks. Progress is saved in LAUNCH.md so any session can resume."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "headless-shopify-launch",
+  "version": "0.1.0",
+  "description": "Take a Shopify store headless and launch it: interview, accounts and keys, starter Next.js code, opt-in add-ons (content system, sign-in, search, email), look and feel, catalogue, preview site, launch SEO checklist, switch day and the first two weeks. Progress is saved in LAUNCH.md so any session can resume.",
+  "author": {
+    "name": "Matt Jones"
+  },
+  "license": "MIT",
+  "keywords": [
+    "shopify",
+    "headless",
+    "nextjs",
+    "vercel",
+    "ecommerce",
+    "launch"
+  ]
+}
