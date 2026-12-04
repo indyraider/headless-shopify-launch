@@ -6,7 +6,7 @@
 
 ## Steps
 
-1. Deploy to Vercel (`vercel deploy --prod` on the one working branch, or push if the project is linked to git). Note the preview URL and write it into LAUNCH.md. Add it to the Shopify Customer Account settings (callback URI, JavaScript origin and logout URI) and to `AUTH_OWN_ORIGIN_HOSTS` on Vercel (see "If sign-in fails on the preview"), and to Sanity CORS, if not yet done.
+1. Deploy to Vercel: push the branch if the project is linked to git (the preview link comes from Vercel), otherwise `vercel deploy --prod` on the one working branch. Note the preview URL and write it into LAUNCH.md. Add it to the Shopify Customer Account settings (callback URI, JavaScript origin and logout URI) and to `AUTH_OWN_ORIGIN_HOSTS` on Vercel (see "If sign-in fails on the preview"), and to Sanity CORS, if not yet done.
 2. Password gate: one layer only. Vercel Authentication stays off (stage 2). The site's own Basic auth runs on non-live hosts only and never on the live domain. Check: the preview asks for the password; the production domain, once added, will not.
 3. Webhooks: create every webhook from the Admin API with `webhookSubscriptionCreate`, never by hand in the Shopify admin. Why: hand-made webhooks are signed with the key shown in Settings > Notifications, API-made ones with the app's Client secret, so `SHOPIFY_WEBHOOK_SECRET` must match the method. Point them at the preview URL.
 4. Exempt the webhook paths from the preview password (middleware matcher) and from Vercel's bot firewall (bypass rule from stage 2).
@@ -16,7 +16,7 @@
 8. A free development store keeps a storefront password: checkout redirects to `/password` until the tester enters it once.
 8b. Deferred add-on tests. Run every test that stage 4 deferred, on the preview link, and record the real output of each. Typical list: customer sign-in on the preview host (create a customer, sign in, sign out; the sign-in test needs an order to show, so check the order list right after step 9, signing in with the email used for the test order); search sync (rename a product and see search find the new name, unpublish it and see it leave search); the content publish webhook (publish, edit and unpublish a post, and a wrong secret gives a 401). Create the search sync webhooks in step 3 first. A test that fails goes back to stage 4 for that add-on only when the fix is a code change. A settings-only fix (a dashboard value or an environment variable) is done here in stage 7.
 8c. Run through the site as a visitor: home, collection, product, variant choice, cart, checkout, each form.
-9. Test order: person places a real cheap order or a Shopify test-mode order on the preview link, with the email of the test customer from step 8b, checks the confirmation email, and Claude finds it in the Admin API. Refund or cancel it afterwards.
+9. Test order (never deferred past switch day, also on the fast track): person places a real cheap order or a Shopify test-mode order on the preview link, with the email of the test customer from step 8b, checks the confirmation email, and Claude finds it in the Admin API. Refund or cancel it afterwards.
 10. Show the preview to the person on a phone and a desktop. Take screenshots at 1440 and 390 if the rule is on.
 
 ## If sign-in fails on the preview

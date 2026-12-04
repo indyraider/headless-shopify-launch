@@ -4,8 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+// fileURLToPath, not .pathname: a folder name with a space or & would be left URL-encoded.
+const root = fileURLToPath(new URL('..', import.meta.url));
 const files = (dir) =>
   readdirSync(dir).flatMap((f) => {
     const p = join(dir, f);

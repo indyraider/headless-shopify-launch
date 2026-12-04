@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseEnv } from './lib/env.mjs';
+import { lintEnv, parseEnv, upsertEnv } from './lib/env.mjs';
+import { setKey, cleanValue, clipboardCommands } from './set-key.mjs';
 import { adminToken } from './lib/shopify.mjs';
 import { plan, runPlan } from './check-keys.mjs';
 import { convertRedirects } from './export-redirects.mjs';
@@ -145,4 +146,34 @@ test('summarize: matching country lists print no mismatch line, differing lists 
   assert.ok(!same.some((l) => /In Markets|not in Markets/.test(l)));
   assert.ok(summarize(admin(['US']), sf).includes('In Markets but no shipping zone: CA'));
   assert.ok(summarize(null, sf).some((l) => l.startsWith('Admin part skipped')));
+});
+
+test('upsertEnv replaces the line, drops repeats, keeps the rest, quotes when needed', () => {
+  const before = '# keys\nA=1\nB=old\nC=3\nB=older';
+  assert.equal(upsertEnv(before, 'B', 'new'), '# keys\nA=1\nB=new\nC=3\n');
+  assert.equal(upsertEnv('A=1\n', 'D', 'x y'), "A=1\nD='x y'\n");
+  assert.equal(upsertEnv('', 'E', 'v'), 'E=v\n');
+  assert.equal(parseEnv(upsertEnv('', 'F', 'a#b$c')).F, 'a#b$c');
+  assert.throws(() => upsertEnv('', 'bad-name', 'v'), /Not a variable name/);
+  assert.throws(() => upsertEnv('', 'G', 'a\nb'), /line break/);
+  assert.throws(() => upsertEnv('', 'H', "it's"), /single quote/);
+});
+
+test('lintEnv flags cut lines and doubled names by line number, never by value', () => {
+  const w = lintEnv('# c\nA=1\nsecretpartofavalue\n\nA=2\n');
+  assert.equal(w.length, 2);
+  assert.match(w[0], /line 3 is not NAME=value/);
+  assert.match(w[1], /A is set on line 2 and again on line 5/);
+  assert.ok(!w.join(' ').includes('secretpartofavalue'));
+  assert.deepEqual(lintEnv('A=1\nexport B=2\n'), []);
+});
+
+test('setKey trims clipboard whitespace, prints only the length, refuses empty', () => {
+  const r = setKey('A=1\n', 'SHOPIFY_ADMIN_CLIENT_SECRET', '  shpss_abc123\n');
+  assert.equal(r.next, 'A=1\nSHOPIFY_ADMIN_CLIENT_SECRET=shpss_abc123\n');
+  assert.equal(r.message, 'SET  SHOPIFY_ADMIN_CLIENT_SECRET  (12 characters)');
+  assert.ok(!r.message.includes('shpss'));
+  assert.throws(() => setKey('', 'A', ' \n'), /empty/);
+  assert.equal(cleanValue('\tk\r\n'), 'k');
+  assert.equal(clipboardCommands('darwin')[0][0], 'pbpaste');
 });

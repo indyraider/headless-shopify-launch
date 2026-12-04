@@ -16,6 +16,51 @@ export function parseEnv(text) {
   return env;
 }
 
+/* Spots a damaged .env.local without printing any value: a line that is not a comment,
+   blank or KEY=VALUE (often half of a value that was cut or wrapped by a text editor),
+   and a name set twice (the later line silently wins). Returns plain-English warnings. */
+export function lintEnv(text) {
+  const warnings = [];
+  const seen = new Map();
+  text.split(/\r?\n/).forEach((line, i) => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) return;
+    const m = trimmed.match(/^(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=/);
+    if (!m) {
+      warnings.push(`line ${i + 1} is not NAME=value (a value may have been cut or split across lines)`);
+      return;
+    }
+    if (seen.has(m[1])) warnings.push(`${m[1]} is set on line ${seen.get(m[1])} and again on line ${i + 1}; the later one wins`);
+    else seen.set(m[1], i + 1);
+  });
+  return warnings;
+}
+
+/* Sets NAME=value in the text: replaces the existing line for NAME (and drops any repeat),
+   or appends one. Keeps every other line exactly, and ends the file with a newline. */
+export function upsertEnv(text, name, value) {
+  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) throw new Error(`Not a variable name: ${name}`);
+  if (/[\r\n]/.test(value)) throw new Error('The value has a line break in it; copy it again');
+  /* Plain when safe; otherwise single quotes, which dotenv reads literally. */
+  let quoted = value;
+  if (/[\s#"'`$\\]/.test(value)) {
+    if (value.includes("'")) throw new Error('The value contains a single quote; set this one by hand');
+    quoted = `'${value}'`;
+  }
+  const lines = text ? text.replace(/\r?\n$/, '').split(/\r?\n/) : [];
+  const re = new RegExp(`^\\s*(?:export\\s+)?${name}\\s*=`);
+  let done = false;
+  const out = [];
+  for (const line of lines) {
+    if (re.test(line)) {
+      if (!done) out.push(`${name}=${quoted}`);
+      done = true;
+    } else out.push(line);
+  }
+  if (!done) out.push(`${name}=${quoted}`);
+  return out.join('\n') + '\n';
+}
+
 export function loadEnv(projectDir) {
   const file = join(projectDir, '.env.local');
   try {

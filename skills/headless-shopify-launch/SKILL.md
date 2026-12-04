@@ -31,13 +31,24 @@ You guide a person through ten stages. Progress lives in `LAUNCH.md` in the proj
 
 The Claude time column holds typical figures for a first run. Adjust them from the interview answers and say what changed. Waiting on the person, DNS, certificates and Google is not Claude time and is named separately.
 
-Other files: `references/browser.md` (read before any Chrome work), `references/traps.md` (read the section for your stage before you start it), `references/seo-launch-checklist.md` (stage 8 and 9), `scripts/` (`copy-starter.mjs <sourceDir> <projectDir>`, `check-keys.mjs <projectDir>`, `store-facts.mjs <projectDir>`, `export-redirects.mjs <projectDir> [--write]`, `check-old-urls.mjs <urlsFile|sitemapUrl> <baseUrl>`, `publish-to-headless.mjs <projectDir> [--write]`; each has `--help`).
+## Fast track
+
+When the target launch date is less than 3 days after the interview, offer the fast-track order in stage 1: 2, 3, 6, 7 (test order on the preview), then 5 for the remaining pages, 8, 9. Stage 4 waits until after launch unless an add-on is required before switch day. Record "Stage order: fast track" in Decisions and list every moved check under "Checks deferred". The stage 7 test order and test webhook are never deferred past switch day, and stage 9 stops while "Checks deferred" lists anything for stages 7 or 8. Why: a tight date breaks the stage order anyway; written down, the skipped checks stay visible instead of quietly dropping off.
+
+## Where the work runs
+
+Stage 1 asks where the code lives and who runs commands (`references/interview.md`, Round 2). Two setups:
+
+- **One computer.** Claude and the project folder are on the same machine. The stages run as written.
+- **Cloud plus the person's computer.** Claude works in a cloud copy, and the app, its `.env.local` and the signed-in CLIs live on the person's computer. Then, in stage 2, before any code moves: make a private GitHub repo for the project (from the computer, `gh repo create <name> --private --source . --push`), give the Claude GitHub app access to it, and connect the Vercel project to that repo (Vercel project Settings, Git). From then on code moves only through git: the cloud session pushes a branch, Vercel builds a password-locked preview from every push, and `main` deploys production. Never hand code over as tarballs, patch files or downloads for the person to save. Check once, early, that the session on the person's computer may run `git push` and `vercel` commands; if its permission settings block them, ask the person once to allow those commands for this folder, rather than hitting the block on every deploy.
+
+Other files: `references/browser.md` (read before any Chrome work), `references/traps.md` (read the section for your stage before you start it), `references/seo-launch-checklist.md` (stage 8 and 9), `scripts/` (`copy-starter.mjs <sourceDir> <projectDir>`, `check-keys.mjs <projectDir>`, `store-facts.mjs <projectDir>`, `export-redirects.mjs <projectDir> [--write]`, `check-old-urls.mjs <urlsFile|sitemapUrl> <baseUrl>`, `publish-to-headless.mjs <projectDir> [--write]`, `set-key.mjs <projectDir> <NAME> [--stdin]`; each has `--help`).
 
 An existing store with traffic turns on redirects, the SEO baseline and switch day. A brand-new store skips them. An add-on the person does not pick adds no code and no keys, unless the live store already uses that tool (an email tool, customer accounts with order history, a search app, Google Analytics): then it is required before switch day. The person can return to stage 4 later, also after launch, to add one: if LAUNCH.md exists and they ask for an add-on or a new feature, start there. `references/interview.md` has the full table.
 
 ## LAUNCH.md format
 
-Create it at the end of stage 1 and rewrite it at the end of every stage and whenever a decision changes. It holds names, never secret values. It records as done only steps that actually ran and passed, with the real result. A step that is planned, or that the person still has to do, goes under "Next step" or "Waiting on the person", never in a stage's notes as if it happened. Why: the next session trusts this file and skips what it says is done. When a session stops in the middle of a stage, that stage's status is "in progress", its notes list only what ran and passed, and everything left goes under "Next step". Use this template exactly:
+Create it at the end of stage 1. Rewrite it after every step that changes the state of the launch, not only at the end of a stage: a key added, a deploy, a product or price created, a setting switched, a domain pointed, a decision made. Update the Stages table, "Keys still missing", "Waiting on the person" and "Next step" in the same write, so no section contradicts another. Why: a launch under time pressure rarely ends a stage cleanly, and a file updated only at stage ends goes stale for days while the Decisions table keeps growing. When the project is in git, LAUNCH.md lives in the repo and is committed with the work it describes, so every machine and session reads the same copy. It holds names, never secret values. It records as done only steps that actually ran and passed, with the real result. A step that is planned, or that the person still has to do, goes under "Next step" or "Waiting on the person", never in a stage's notes as if it happened. Why: the next session trusts this file and skips what it says is done. When a session stops in the middle of a stage, that stage's status is "in progress", its notes list only what ran and passed, and everything left goes under "Next step". Use this template exactly:
 
 ```markdown
 # Launch plan: <store name>
@@ -48,6 +59,10 @@ Updated: <date>
 | Date | Decision | Choice |
 |------|----------|--------|
 | <date> | Existing store with traffic? | yes / no |
+| <date> | Existing app and designs | none / app at <path> (merge the starter in) / mockups or prototypes at <paths> |
+| <date> | Where the work runs | this computer only / cloud session plus <computer>, synced through GitHub <owner/repo> |
+| <date> | Which store and logins | Shopify store <name>.myshopify.com, Shopify login <account>, Chrome profile <name>, Vercel team <name>; connectors that point at a different store: <name, never used here> |
+| <date> | Domain | <domain> / none yet: launch on the production vercel.app address with LIVE_ON_VERCEL_APP |
 | <date> | Add-ons | picked in stage 4: sanity / shopify-content / accounts / search / klaviyo / analytics / other requests / none |
 | <date> | Required before switch day (already used on the live store) | klaviyo / accounts / search / analytics / none / not known yet (stage 2 look-up) |
 | <date> | Working rules | mock options: on, screenshots: on, no native UI: on |
@@ -56,6 +71,7 @@ Updated: <date>
 | <date> | Who signs off before the switch | <name> / not decided yet |
 | <date> | Commits on one working branch | yes / no |
 | <date> | Whole-plan estimate | <minutes of Claude time>, waits named separately |
+| <date> | Stage order | normal / fast track (launch under 3 days away) |
 
 ## Visual brief
 <short description of the look, from the person's words and their inspiration images>
@@ -66,6 +82,13 @@ Updated: <date>
 | 1 | Interview | todo / in progress / done / skipped / blocked | |
 | 2 | Accounts and keys | | |
 | ... through 10 | | | |
+
+## Work outside the stage plan
+| Date | What ran | Result |
+|------|----------|--------|
+
+## Checks deferred (fast track only; each must pass before switch day)
+- <check from a stage that was moved>: <stage it belongs to>
 
 ## Keys still missing (names only, never values)
 - <ENV_VAR_NAME>: <where it comes from>
@@ -101,6 +124,9 @@ Offer these in the interview. Each can be switched off. Record the choice in LAU
 
 - Never echo, print or commit a key. Read keys off a page and write them straight to `.env.local` and Vercel. Why: chat logs and git history last forever, and a leaked key means rotating everything.
 - Write `.gitignore` (with `.env*`) before the first key lands in the folder.
+- Keys reach `.env.local` only through `scripts/set-key.mjs` (the person presses the page's Copy button, then the script writes the clipboard into the file and prints the length only) or through a CLI that writes the file itself. Never ask the person to open `.env.local` in a text editor and paste. Why: a text editor save once cut the last 6 lines off the file and lost the preview password.
+- Before the first write to a store, name the store you are about to change and the login you are using (Decisions row "Which store and logins"). A Shopify connector or a browser profile signed in to another store is never used for this one.
+- Ask for an approval once, in words that also satisfy the person's own permission settings: when a step moves secrets or costs money, ask for a typed reply that names the step (for example "yes, link and deploy the preview"), not a card tap that then has to be repeated in words.
 - Stop and ask before anything that costs money, deletes something, or changes what the public sees.
 - Never type a password or a 2-step code. Hand the screen to the person.
 - One working branch in one folder. Do not create side branches or copies of the project. Why: a side branch left alone drifts and its work gets lost.
