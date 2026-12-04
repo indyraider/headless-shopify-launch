@@ -1,12 +1,15 @@
 #!/usr/bin/env node
-import { loadEnv, usage } from './lib/env.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { lintEnv, loadEnv, usage } from './lib/env.mjs';
 import { adminGraphql, adminToken, storefrontGraphql } from './lib/shopify.mjs';
 
 const HELP = `Usage: node check-keys.mjs <projectDir>
 
 Reads <projectDir>/.env.local and makes one real call per service whose variables are present.
 Prints PASS, FAIL or MISSING per variable NAME. Never prints a value.
-Exit code 1 if any check fails.
+Exit code 1 if any check fails. Also warns about damaged lines in .env.local
+(a value cut short or split, or a name set twice), by line number only.
 
 Services: Shopify storefront, Shopify admin, webhook secret, and the add-ons' keys
 (Sanity, Typesense, Klaviyo) when their variables are present.`;
@@ -112,7 +115,10 @@ export async function runPlan(env, checkList = plan(env)) {
 async function main() {
   const args = process.argv.slice(2);
   usage(HELP, args);
-  const { lines, failed } = await runPlan(loadEnv(args.find((a) => !a.startsWith('--'))));
+  const projectDir = args.find((a) => !a.startsWith('--'));
+  const { lines, failed } = await runPlan(loadEnv(projectDir));
+  /* A cut or doubled line is reported by line number only, never by value. */
+  for (const w of lintEnv(readFileSync(join(projectDir, '.env.local'), 'utf8'))) lines.push(`WARNING  .env.local ${w}`);
   console.log(lines.join('\n'));
   process.exit(failed ? 1 : 0);
 }

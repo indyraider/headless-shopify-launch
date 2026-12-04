@@ -16,6 +16,17 @@
 8. Copy the plugin's whole `scripts/` folder (with its `lib/`) into the project's `scripts/` folder: `node <skill dir>/scripts/copy-starter.mjs <skill dir>/scripts <projectDir>/scripts`. The folder holds `copy-starter.mjs`, `check-keys.mjs`, `store-facts.mjs`, `export-redirects.mjs`, `check-old-urls.mjs`, `publish-to-headless.mjs`, `scripts.test.mjs` and `lib/`.
 9. Make the first commit on the one working branch (only if the person agreed to commits; otherwise leave files uncommitted and say so).
 
+## Merge into an existing app
+
+Take this path when Decisions names an existing app. The copy script would overwrite the app's `package.json`, root layout and `globals.css`, so do not run it on the app folder.
+
+1. Copy the starter into a scratch folder outside the project with `copy-starter.mjs`, so its key-file filtering still applies. Read the app's `package.json`, root layout, global CSS, `middleware.ts` or `proxy.ts`, and `next.config`.
+2. Match Next.js versions first. The starter pins one version; move the app to it, reading the upgrade guide in `node_modules/next/dist/docs/` for every major step. Run the app's own tests before going on.
+3. Bring the starter over by area, each a commit: `src/lib/shopify/`, `src/lib/site.ts`, `seo.ts`, `jsonld.ts`, the gate files (`host.ts`, `gate.ts`, `preview-exempt.ts`, `redirects.*`), then the pages. Put the shop pages in their own route group (for example `src/app/(shop)`) so they keep their own layout beside the app's.
+4. Fold the app's middleware into the starter's `proxy.ts`: one file, the starter's gate and redirects first, then the app's own rules. Keep the app's sign-in paths and webhook paths in `preview-exempt.ts` where they must reach the site without the preview password.
+5. Merge design tokens into the app's global CSS rather than replacing it. Merge `.env.example` by hand, keeping the app's names.
+6. Run every test, the typecheck, lint and a build. Then continue at step 4 of "Steps" above for the local run.
+
 ## Checks
 
 - Home, a collection, a product and the cart render with real data.
@@ -25,7 +36,7 @@
 
 ## Done when
 
-The site runs locally with real products and tests plus typecheck pass.
+The site runs locally with real products and tests plus typecheck pass. If the person's computer cannot start another dev server (some machines cap them), a password-locked Vercel preview with the same checks counts instead; record which one ran in LAUNCH.md.
 
 ## LAUNCH.md
 

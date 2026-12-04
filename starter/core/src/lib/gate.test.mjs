@@ -30,6 +30,14 @@ test('a vercel.app host is never public, even if it is the site url', () => {
   assert.equal(type({ siteUrl: 'https://preview.vercel.app' }), 'challenge');
 });
 
+test('LIVE_ON_VERCEL_APP opens only the exact site host', () => {
+  const live = { siteUrl: 'https://shop.vercel.app', host: 'shop.vercel.app', liveOnVercelApp: true };
+  assert.equal(type({ ...live }), 'next');
+  assert.equal(type({ ...live, liveOnVercelApp: false }), 'challenge');
+  assert.equal(type({ ...live, host: 'shop-git-abc-team.vercel.app' }), 'challenge');
+  assert.equal(type({ ...live, host: 'other.vercel.app', previewPassword: undefined }), 'closed');
+});
+
 test('no password on *.vercel.app fails closed; elsewhere it stays open', () => {
   assert.equal(type({ previewPassword: undefined }), 'closed');
   assert.equal(type({ previewPassword: '' }), 'closed');

@@ -12,15 +12,26 @@ export function isVercelAppHost(host: string | null | undefined): boolean {
 }
 
 /* The customer-facing host, and the only one the preview password skips.
-   A review host is never public, even if NEXT_PUBLIC_SITE_URL is set to one. */
-export function isPublicHost(host: string | null | undefined, siteUrl: string | undefined): boolean {
-  if (!host || !siteUrl || isReviewHost(host)) return false;
-  let site: string;
+   A review host is never public, even if NEXT_PUBLIC_SITE_URL is set to one,
+   with one exception: liveOnVercelApp (LIVE_ON_VERCEL_APP=true) for a shop that
+   launches on its production *.vercel.app address before it has a domain. */
+export function isPublicHost(
+  host: string | null | undefined,
+  siteUrl: string | undefined,
+  liveOnVercelApp = false,
+): boolean {
+  if (!host || !siteUrl) return false;
+  const name = host.toLowerCase().replace(/:\d+$/, '');
+  let siteHost: string;
   try {
-    site = new URL(siteUrl).hostname.toLowerCase().replace(/^www\./, '');
+    siteHost = new URL(siteUrl).hostname.toLowerCase();
   } catch {
     return false;
   }
-  const name = host.toLowerCase().replace(/:\d+$/, '');
+  /* Only that exact host opens. Every preview deployment has its own hostname,
+     so previews stay behind the password. */
+  if (liveOnVercelApp && isVercelAppHost(name) && name === siteHost) return true;
+  if (isReviewHost(host)) return false;
+  const site = siteHost.replace(/^www\./, '');
   return name === site || name === `www.${site}`;
 }

@@ -6,6 +6,15 @@
 
 Dashboards move. Screenshot before each click.
 
+## Launch without a domain
+
+When Decisions says the shop opens on its production vercel.app address before it has a domain:
+
+1. In the Vercel Production environment only, set `NEXT_PUBLIC_SITE_URL` to the exact production address (`https://<project>.vercel.app`) and `LIVE_ON_VERCEL_APP=true`. Leave `PREVIEW_PASSWORD` set: every other vercel.app host (each preview deployment has its own) keeps the password.
+2. Redeploy production. Check as an ordinary visitor that the production address opens with no password prompt, and that a preview deployment's address still asks for one.
+3. Keep `NEXT_PUBLIC_ALLOW_INDEXING` off until the real domain is pointed: search engines would index the vercel.app address and have to move later.
+4. On the day a domain is pointed, run the steps below, set `NEXT_PUBLIC_SITE_URL` to the domain, and delete `LIVE_ON_VERCEL_APP`. Register the domain in the Customer Account settings (callback, origin and logout) before that deploy, or sign-in fails with "redirect_uri mismatch".
+
 ## Before the day
 
 - Write down the date and the time. About an hour of work plus waiting on the certificate. Prefer a quiet hour for the shop.

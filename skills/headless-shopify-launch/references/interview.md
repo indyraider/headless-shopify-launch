@@ -23,7 +23,8 @@ Each question below is tagged.
 2. **[fact] How many products?** Not sure, check for me in stage 2 (recommended; I count them in your store) / Under 50 (fast to check by eye) / 50 to 500 (catalogue checks use counts and scripts) / Over 500 (bulk tools needed, plan extra minutes in stage 6).
 3. **[fact] Do you already have a Shopify store?** Yes, live with customers / Yes, empty or test only / No, I need to create one. Consequence: "live" turns on the redirect and baseline work and Round 1b; "No" means you create a store together in stage 2.
 4. **[fact] Does your current site get visitors from Google?** Not sure, check for me in stage 2 (recommended; I read Search Console once it is added) / Yes, it matters to sales / A little / No, new brand. Consequence: "Yes" means we measure before the switch and protect every old address so rankings do not drop.
-5. **[fact] Which countries do you ship to?** Not sure, check for me in stage 2 (recommended; for a new store we decide together then) / United States only / A list of countries / Everywhere. Consequence: this sets Shopify Markets in stage 2. A single market means checkout only ships there, so list every country.
+5. **[fact] Is there already an app, website code, or designs for this shop?** Not sure, check for me now (recommended; I look in the project folder and any repo or folder you name) / Nothing yet / Yes, an app (give the path) / Yes, mockups, prototypes or a storyboard (give the links or paths). Consequence: an existing app means stage 3 merges the starter into it instead of copying it into an empty folder. Existing designs mean stage 5 builds those designs rather than mocking new ones. Open every design the person names before you finish the interview, and record the paths in Decisions ("Existing app and designs").
+6. **[fact] Which countries do you ship to?** Not sure, check for me in stage 2 (recommended; for a new store we decide together then) / United States only / A list of countries / Everywhere. Consequence: this sets Shopify Markets in stage 2. A single market means checkout only ships there, so list every country.
 
 ## Round 1b: Existing store
 
@@ -40,8 +41,10 @@ If the live store already uses an email tool such as Klaviyo, customer accounts 
 
 1. **[fact] Shopify: whose account owns the store?** (Skip when there is no store yet.) Not sure, check for me in stage 2 (recommended; the store's settings name the owner) / Me / A teammate or agency. Consequence: the owner must sign in and approve app installs in stage 2.
 2. **[fact] Vercel (hosts the website): do you have an account?** Not sure, check for me in stage 2 (recommended; I check whether you are signed in) / Yes / No, create a free one with me (the free plan fits a preview; a live shop usually needs the paid plan, so ask before upgrading).
-3. **[fact] Where is your domain registered, and who manages DNS (the address book that points your domain at a server)?** Not sure, check for me in stage 2 (recommended; I look up the domain's public records) / Cloudflare, GoDaddy, Namecheap or similar / Shopify itself / I have no domain yet. Consequence: a login in a dashboard is needed on switch day. With no domain, buying one is a person step before stage 9; nothing blocks until then.
-4. **[fact] Google Search Console: is your site added?** Not sure, check for me in stage 2 (recommended; I check the list of sites on your Google account) / Yes / No. Consequence: Search Console is where you submit the sitemap and watch for crawl errors. Adding takes about 5 minutes.
+3. **[fact] Where is your domain registered, and who manages DNS (the address book that points your domain at a server)?** Not sure, check for me in stage 2 (recommended; I look up the domain's public records) / Cloudflare, GoDaddy, Namecheap or similar / Shopify itself / I have no domain yet. Consequence: a login in a dashboard is needed on switch day. With no domain, buying one is a person step before stage 9; nothing blocks until then. With no domain and a launch date before one can be bought, the shop can open on its production vercel.app address (`LIVE_ON_VERCEL_APP`, stage 9 "Launch without a domain") and move to the domain later.
+4. **[fact] Where does the code live, and who runs commands on it?** Not sure, check for me (recommended; I see whether I am working on your computer or in the cloud) / On this computer, where Claude runs / Claude works in the cloud and the app is on my computer. Consequence: the second means stage 2 makes a private GitHub repo and connects Vercel to it before any code moves, so code never travels as downloads you save by hand (SKILL.md, "Where the work runs"). Record it in Decisions.
+5. **[fact] Which logins and browser profile does this store use?** Not sure, check for me in stage 2 (recommended; I list the stores each tool is signed in to) / I will tell you. Name these for the person: the Shopify login that owns or will own the store, the Chrome profile signed in to it, the Vercel team. Consequence: a Shopify connector or browser profile signed in to a different store (another brand of theirs, a test store) is never used for this one. Stage 2 checks before the first write.
+6. **[fact] Google Search Console: is your site added?** Not sure, check for me in stage 2 (recommended; I check the list of sites on your Google account) / Yes / No. Consequence: Search Console is where you submit the sitemap and watch for crawl errors. Adding takes about 5 minutes.
 
 ## Round 3: Content
 
@@ -69,7 +72,7 @@ All four are [choice] questions. Ask for each one separately, recommended on.
 
 ## Round 6: Launch
 
-1. **[fact] Target launch date?** As soon as it is ready (recommended; blocks nothing) / A date / No date yet. Consequence: a date lets me work backwards and flag stages at risk. When the person already gave a date, confirm it in the opening confirm question and do not ask again.
+1. **[fact] Target launch date?** As soon as it is ready (recommended; blocks nothing) / A date / No date yet. Consequence: a date lets me work backwards and flag stages at risk. When the person already gave a date, confirm it in the opening confirm question and do not ask again. A date less than 3 days away: offer the fast-track order (SKILL.md, "Fast track") as its own [choice] question, recommended on, and list under "Waiting on the person" every step only they can do with the date each is needed by: the paid Shopify plan and payment provider (needed for the test order), shipping rates, the domain.
 2. **[fact] Who signs off before the switch?** Not decided yet, ask me again before stage 8 (recommended; blocks nothing now) / Me / Me and one other person / Someone else. Name them in LAUNCH.md.
 3. **Anything else you want me to know?** Options: No, go ahead / Yes (the person types it through Other). This is the only "anything else" question in the interview.
 
@@ -93,3 +96,10 @@ All four are [choice] questions. Ask for each one separately, recommended on.
 | No store and no site | Skip the Google visitors, store owner and Search Console questions; record "no site yet" |
 | A "check in stage 2" answer | Stage 2 runs the look-up and writes the answer back into its Decisions row |
 | Over 500 products | Stage 6 adds scripted counts and read-backs; budget more minutes |
+| Existing app | Stage 3 takes the "Merge into an existing app" path |
+| Existing mockups, prototypes or storyboard | Stage 5 builds from them; the 2 to 3 new mocks apply only to screens they do not cover |
+| Cloud session plus the person's computer | Stage 2 makes a private GitHub repo and connects Vercel Git before any code moves |
+| A Shopify connector or browser profile signed in to another store | Record it in Decisions as never used for this store; stage 2 confirms the right store before the first write |
+| No products yet, or made-to-order or personalised products | Stage 6 takes the "Build the catalogue" path |
+| Launch date under 3 days away | Offer the fast track; list person-only steps with dates under "Waiting on the person" |
+| No domain by launch day | Stage 9 takes "Launch without a domain" |

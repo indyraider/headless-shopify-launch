@@ -24,7 +24,7 @@ Ten stages. Each one ends when its check passes.
 ## What is in the box
 
 - A starter store: Next.js, the Shopify Storefront API, Shopify's hosted checkout, deployed on Vercel.
-- Built into the starter: share cards (Open Graph and Twitter tags) on every page type, security headers with a report-only content policy, a setting that tells AI training crawlers to stay out (search and assistant fetchers stay allowed), a fuller `llms.txt`, and an `AGENTS.md` of project rules with a `CLAUDE.md` that imports it.
+- Built into the starter: an optional switch to open the shop on its production vercel.app address before it has a domain (`LIVE_ON_VERCEL_APP`), share cards (Open Graph and Twitter tags) on every page type, security headers with a report-only content policy, a setting that tells AI training crawlers to stay out (search and assistant fetchers stay allowed), a fuller `llms.txt`, and an `AGENTS.md` of project rules with a `CLAUDE.md` that imports it.
 - Six add-ons, each opt-in:
   - Sanity: blog posts and pages edited in a separate editing screen.
   - Shopify content: pages and blog posts written in Shopify admin. Pick this or Sanity, not both.
@@ -32,10 +32,11 @@ Ten stages. Each one ends when its check passes.
   - Search: typo-tolerant product search from Typesense Cloud.
   - Klaviyo: an email sign-up form that checks the profile was saved.
   - Analytics: Google Analytics 4 page views on the live domain only.
-- Scripts: `copy-starter.mjs` copies the starter into your project. `check-keys.mjs` tests each key with one real call. `store-facts.mjs` reads facts about your store. `export-redirects.mjs` exports old-URL redirects. `check-old-urls.mjs` checks old URLs against the new site. `publish-to-headless.mjs` finds active products missing from the Headless channel.
+- Scripts: `copy-starter.mjs` copies the starter into your project. `check-keys.mjs` tests each key with one real call. `store-facts.mjs` reads facts about your store. `export-redirects.mjs` exports old-URL redirects. `check-old-urls.mjs` checks old URLs against the new site. `publish-to-headless.mjs` finds active products missing from the Headless channel. `set-key.mjs` writes one key from the clipboard into `.env.local` without showing it.
 - A launch checklist, used as the gate before switch day. It covers SEO, accessibility, speed and security headers.
 - A quarterly upkeep routine for after launch: the Shopify API version, packages, Next.js and each add-on's pinned version.
 - A list of traps from real headless builds, read by stage.
+- A fast-track order for launches less than 3 days away, and a git-based setup for when Claude works in the cloud and the app lives on your computer.
 
 ## Install
 

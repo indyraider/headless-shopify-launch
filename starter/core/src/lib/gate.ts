@@ -9,6 +9,8 @@ export interface GateInput {
   host: string | null;
   pathname: string;
   siteUrl?: string;
+  /* LIVE_ON_VERCEL_APP=true: the site url's exact *.vercel.app host is the live site. */
+  liveOnVercelApp?: boolean;
   previewUser?: string;
   previewPassword?: string;
   maintenanceKey?: string;
@@ -57,7 +59,7 @@ export function decideGate(input: GateInput): GateResult {
   }
 
   if (exempt) return { type: 'next' };
-  if (isPublicHost(input.host, input.siteUrl)) return { type: 'next' };
+  if (isPublicHost(input.host, input.siteUrl, input.liveOnVercelApp)) return { type: 'next' };
 
   if (!input.previewPassword) {
     /* Fail closed on *.vercel.app. Removing the password once exposed every

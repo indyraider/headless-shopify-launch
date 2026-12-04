@@ -21,6 +21,7 @@ export function proxy(request: NextRequest) {
     host: request.headers.get('host'),
     pathname,
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL,
+    liveOnVercelApp: process.env.LIVE_ON_VERCEL_APP === 'true',
     previewUser: process.env.PREVIEW_USER,
     previewPassword: process.env.PREVIEW_PASSWORD,
     maintenanceKey: key,
